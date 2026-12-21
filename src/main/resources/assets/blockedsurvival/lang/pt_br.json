@@ -1,6 +1,9 @@
 {
 	"blockedsurvival.lock": "Trava Sobrevivência",
+	"blockedsurvival.lock.on": "🔒 Ativada",
+	"blockedsurvival.lock.off": "Desativada",
 	"blockedsurvival.lock.tooltip": "Igual ao Hardcore, mas sem morte permanente: trava para sempre o modo de jogo (Sobrevivência), a dificuldade e os comandos. Não dá para desfazer.",
+	"blockedsurvival.lock.locked_tooltip": "🔒 Bloqueado pela Trava Sobrevivência. Não dá para mudar.",
 	"blockedsurvival.message.active": "🔒 Trava Sobrevivência ativa: modo de jogo, dificuldade e comandos estão bloqueados.",
 	"blockedsurvival.message.command_blocked": "🔒 Comandos bloqueados pela Trava Sobrevivência."
 }

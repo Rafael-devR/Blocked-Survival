@@ -1,0 +1,27 @@
+{
+	"schemaVersion": 1,
+	"id": "blockedsurvival",
+	"version": "${version}",
+	"name": "Blocked Survival",
+	"description": "Chavinha na criacao de mundo: trava modo de jogo, dificuldade e comandos para sempre, como o Hardcore.",
+	"authors": ["Rafael"],
+	"license": "MIT",
+	"environment": "*",
+	"entrypoints": {
+		"main": ["dev.blockedsurvival.BlockedSurvival"],
+		"client": ["dev.blockedsurvival.client.BlockedSurvivalClient"]
+	},
+	"mixins": [
+		"blockedsurvival.mixins.json",
+		{
+			"config": "blockedsurvival.client.mixins.json",
+			"environment": "client"
+		}
+	],
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.4.1",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}

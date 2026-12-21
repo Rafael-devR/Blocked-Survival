@@ -4,8 +4,13 @@
 	"version": "${version}",
 	"name": "Blocked Survival",
 	"description": "Chavinha na criacao de mundo: trava modo de jogo, dificuldade e comandos para sempre, como o Hardcore.",
-	"authors": ["Rafael"],
+	"authors": ["Rafael-devR"],
 	"license": "MIT",
+	"icon": "assets/blockedsurvival/icon.png",
+	"contact": {
+		"sources": "https://github.com/Rafael-devR/Blocked-Survival",
+		"issues": "https://github.com/Rafael-devR/Blocked-Survival/issues"
+	},
 	"environment": "*",
 	"entrypoints": {
 		"main": ["dev.blockedsurvival.BlockedSurvival"],
@@ -19,9 +24,9 @@
 		}
 	],
 	"depends": {
-		"fabricloader": ">=0.20.1",
-		"minecraft": "~26.4.1",
-		"java": ">=25",
+		"fabricloader": ">=0.16.0",
+		"minecraft": "${mc_range}",
+		"java": ">=${java}",
 		"fabric-api": "*"
 	}
 }

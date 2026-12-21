@@ -29,7 +29,7 @@ public class BlockedSurvival implements ModInitializer {
 		ServerPlayConnectionEvents.JOIN.register((handler, sender, server) -> {
 			if (LockState.isLocked()) {
 				enforce(server);
-				handler.getPlayer().sendSystemMessage(Component.translatable("blockedsurvival.message.active"));
+				handler.player.sendSystemMessage(Component.translatable("blockedsurvival.message.active"));
 			}
 		});
 
@@ -52,7 +52,7 @@ public class BlockedSurvival implements ModInitializer {
 		}
 		server.setDefaultGameType(GameType.SURVIVAL);
 		for (ServerPlayer player : server.getPlayerList().getPlayers()) {
-			if (player.gameMode() != GameType.SURVIVAL) {
+			if (player.gameMode.getGameModeForPlayer() != GameType.SURVIVAL) {
 				player.setGameMode(GameType.SURVIVAL);
 			}
 		}

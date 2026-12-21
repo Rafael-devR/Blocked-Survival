@@ -1,9 +1,9 @@
 {
 	"blockedsurvival.lock": "Survival Lock",
-	"blockedsurvival.lock.on": "🔒 On",
+	"blockedsurvival.lock.on": "§f\uEB5C §aOn",
 	"blockedsurvival.lock.off": "Off",
 	"blockedsurvival.lock.tooltip": "Like Hardcore, but without permadeath: permanently locks game mode (Survival), difficulty and commands. Cannot be undone.",
-	"blockedsurvival.lock.locked_tooltip": "🔒 Locked by the Survival Lock. This cannot be changed.",
-	"blockedsurvival.message.active": "🔒 Survival Lock is active: game mode, difficulty and commands are locked.",
-	"blockedsurvival.message.command_blocked": "🔒 Commands are blocked by the Survival Lock."
+	"blockedsurvival.lock.locked_tooltip": "§f\uEB5C§r Locked by the Survival Lock. This cannot be changed.",
+	"blockedsurvival.message.active": "§f\uEB5C§r Survival Lock is active: game mode, difficulty and commands are locked.",
+	"blockedsurvival.message.command_blocked": "§f\uEB5C§r Commands are blocked by the Survival Lock."
 }

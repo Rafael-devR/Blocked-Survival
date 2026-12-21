@@ -1,6 +1,18 @@
 plugins {
-	id 'net.fabricmc.fabric-loom' version "${loom_version}"
+	id 'net.fabricmc.fabric-loom' version "${loom_version}" apply false
+	id 'net.fabricmc.fabric-loom-remap' version "${loom_version}" apply false
 }
+
+// Propriedades da versão escolhida com -Pmc=<versão>
+def target = new Properties()
+file("versions/${mc}.properties").withInputStream { target.load(it) }
+def obfuscated = target.obfuscated.toBoolean()
+def javaVersion = target.java_version.toInteger()
+
+apply plugin: obfuscated ? 'net.fabricmc.fabric-loom-remap' : 'net.fabricmc.fabric-loom'
+
+version = "${project.property('version')}+mc${target.minecraft_version}"
+layout.buildDirectory = file("build/${mc}")
 
 base {
 	archivesName = 'blocked-survival'
@@ -15,28 +27,54 @@ loom {
 			sourceSet sourceSets.client
 		}
 	}
+
+	runs {
+		configureEach {
+			runDirectory.set(layout.projectDirectory.dir("run/${mc}"))
+		}
+	}
+}
+
+// Código específico de cada faixa de versão (ver "compat=" em versions/*.properties)
+target.compat.split(',').each { module ->
+	sourceSets.main.java.srcDir "compat/${module}/main/java"
+	sourceSets.client.java.srcDir "compat/${module}/client/java"
 }
 
 dependencies {
-	minecraft "com.mojang:minecraft:${project.minecraft_version}"
-	implementation "net.fabricmc:fabric-loader:${project.loader_version}"
-	implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+	minecraft "com.mojang:minecraft:${target.minecraft_version}"
+	if (obfuscated) {
+		mappings loom.officialMojangMappings()
+		modImplementation "net.fabricmc:fabric-loader:${loader_version}"
+		modImplementation "net.fabricmc.fabric-api:fabric-api:${target.fabric_api_version}"
+	} else {
+		implementation "net.fabricmc:fabric-loader:${loader_version}"
+		implementation "net.fabricmc.fabric-api:fabric-api:${target.fabric_api_version}"
+	}
 }
 
-processResources {
-	def version = project.version
-	inputs.property "version", version
-	filesMatching("fabric.mod.json") {
-		expand "version": version
+// Abre o jogo como um jogador abriria, com o .jar final: ./gradlew runProd -Pmc=<versão>
+dependencies {
+	productionRuntimeMods "net.fabricmc.fabric-api:fabric-api:${target.fabric_api_version}"
+}
+
+tasks.register('runProd', net.fabricmc.loom.task.prod.ClientProductionRunTask) {
+	runDir = layout.projectDirectory.dir("run/prod-${mc}")
+}
+
+tasks.withType(ProcessResources).configureEach {
+	def props = [version: project.version, mc_range: target.mc_range, java: javaVersion.toString(),
+		client_mixins: target.client_mixins.split(',').collect { "\"${it}\"" }.join(', ')]
+	inputs.properties(props)
+	filesMatching(["fabric.mod.json", "*.mixins.json"]) {
+		expand props
 	}
 }
 
 tasks.withType(JavaCompile).configureEach {
-	it.options.release = 25
+	it.options.release = javaVersion
 }
 
-java {
-	withSourcesJar()
-	sourceCompatibility = JavaVersion.VERSION_25
-	targetCompatibility = JavaVersion.VERSION_25
+tasks.withType(Jar).configureEach {
+	from("LICENSE")
 }

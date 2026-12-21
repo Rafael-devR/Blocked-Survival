@@ -1,7 +1,9 @@
 package dev.blockedsurvival.client.mixin;
 
 import com.llamalad7.mixinextras.sugar.Local;
+import dev.blockedsurvival.client.Cheats;
 import dev.blockedsurvival.client.LockClient;
+import dev.blockedsurvival.client.SwitchButton;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.components.CycleButton;
 import net.minecraft.client.gui.components.Tooltip;
@@ -24,7 +26,7 @@ public abstract class GameTabMixin {
 	private void blockedsurvival$addSwitch(
 		CreateWorldScreen screen,
 		CallbackInfo ci,
-		@Local GridLayout.RowHelper helper,
+		@Local(ordinal = 0) GridLayout.RowHelper helper,
 		@Local(ordinal = 0) CycleButton<?> gameModeButton,
 		@Local(ordinal = 1) CycleButton<?> difficultyButton,
 		@Local(ordinal = 2) CycleButton<?> allowCommandsButton
@@ -35,7 +37,7 @@ public abstract class GameTabMixin {
 		Component on = Component.translatable("blockedsurvival.lock.on").withStyle(ChatFormatting.GREEN);
 		Component off = Component.translatable("blockedsurvival.lock.off").withStyle(ChatFormatting.GRAY);
 		helper.addChild(
-			CycleButton.booleanBuilder(on, off, false)
+			SwitchButton.builder(on, off)
 				.withTooltip(state -> Tooltip.create(Component.translatable("blockedsurvival.lock.tooltip")))
 				.create(0, 0, 210, 20, Component.translatable("blockedsurvival.lock"), (button, state) -> {
 					LockClient.wantLock = state;
@@ -43,7 +45,7 @@ public abstract class GameTabMixin {
 						if (ui.getGameMode() == WorldCreationUiState.SelectedGameMode.CREATIVE) {
 							ui.setGameMode(WorldCreationUiState.SelectedGameMode.SURVIVAL);
 						}
-						ui.setAllowCommands(false);
+						Cheats.disable(ui);
 					}
 					// Reexecuta os ouvintes do jogo (restaura os botões se desligou) e depois o nosso.
 					ui.onChanged();

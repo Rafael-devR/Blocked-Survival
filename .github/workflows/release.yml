@@ -1,0 +1,35 @@
+# Execução manual: Actions → Release → Run workflow. Compila todas as versões e cria a release.
+name: Release
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 25
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Compilar todas as versões
+        run: |
+          chmod +x gradlew
+          for f in versions/*.properties; do
+            ./gradlew build -Pmc="$(basename "$f" .properties)"
+          done
+      - name: Criar release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version="$(grep '^version=' gradle.properties | cut -d= -f2)"
+          mkdir out
+          find build -name 'blocked-survival-*.jar' ! -name '*-sources.jar' -exec cp {} out/ \;
+          awk -v v="## $version" '$0==v{p=1;next} /^## /{p=0} p' CHANGELOG.md > notes.md
+          gh release create "v$version" out/*.jar --target "$GITHUB_SHA" \
+            --title "Blocked Survival $version" --notes-file notes.md

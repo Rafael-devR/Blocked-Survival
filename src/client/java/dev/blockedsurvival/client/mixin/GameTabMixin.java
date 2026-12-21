@@ -9,9 +9,7 @@ import net.minecraft.client.gui.layouts.GridLayout;
 import net.minecraft.client.gui.screens.worldselection.CreateWorldScreen;
 import net.minecraft.client.gui.screens.worldselection.WorldCreationUiState;
 import net.minecraft.network.chat.Component;
-import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
-import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
@@ -22,19 +20,16 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
  */
 @Mixin(targets = "net.minecraft.client.gui.screens.worldselection.CreateWorldScreen$GameTab")
 public abstract class GameTabMixin {
-	@Shadow
-	@Final
-	CreateWorldScreen this$0;
-
 	@Inject(method = "<init>", at = @At("TAIL"))
 	private void blockedsurvival$addSwitch(
+		CreateWorldScreen screen,
 		CallbackInfo ci,
 		@Local GridLayout.RowHelper helper,
 		@Local(ordinal = 0) CycleButton<?> gameModeButton,
 		@Local(ordinal = 1) CycleButton<?> difficultyButton,
 		@Local(ordinal = 2) CycleButton<?> allowCommandsButton
 	) {
-		WorldCreationUiState ui = this.this$0.getUiState();
+		WorldCreationUiState ui = screen.getUiState();
 		LockClient.wantLock = false;
 
 		Component on = Component.translatable("blockedsurvival.lock.on").withStyle(ChatFormatting.GREEN);

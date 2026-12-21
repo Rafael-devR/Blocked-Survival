@@ -16,7 +16,7 @@ Não há botão, comando nem opção para desativar.
 ## Instalar
 1. Instale o [Fabric Loader](https://fabricmc.net/use/installer/) para **26.4.1** e o [Fabric API](https://modrinth.com/mod/fabric-api).
 2. Precisa de **Java 25** (o launcher oficial já traz).
-3. Coloque `blocked-survival-1.0.0.jar` na pasta `mods`.
+3. Baixe `dist/blocked-survival-1.0.0.jar` deste repositório e coloque na pasta `mods`.
 4. Criar Novo Mundo → aba **Jogo** → ligue **Trava Sobrevivência** → Criar.
 
 ## Compilar

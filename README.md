@@ -4,23 +4,21 @@
 
 <h1 align="center">Blocked Survival</h1>
 
-<p align="center">A trava do Hardcore no seu mundo de Sobrevivência, sem morte permanente.<br>
-<i>Mod Fabric para Minecraft Java.</i></p>
+<p align="center">Mod Fabric para Minecraft Java que trava o modo de jogo, a dificuldade e os comandos de um mundo de Sobrevivência.</p>
 
-Ligue a chavinha **Trava Sobrevivência** ao criar o mundo e não há volta: modo de jogo,
-dificuldade e comandos ficam bloqueados para sempre.
+Ao criar um mundo, escolha a dificuldade e ligue a chave **Trava Sobrevivência**. O mundo passa a seguir as
+travas do Hardcore, e você continua renascendo quando morre. Não há botão nem comando para desligar.
 
 | Criar Novo Mundo | Opções do mundo |
 |---|---|
 | ![Chavinha na criação do mundo](docs/screenshots/criar-mundo.png) | ![Opções bloqueadas](docs/screenshots/opcoes-do-mundo.png) |
 
 ## O que trava
-- **Modo de jogo** sempre Sobrevivência (inclusive para convidados via LAN).
-- **Dificuldade** escolhida na criação.
-- **Comandos** bloqueados para jogadores (`/gamemode`, `/difficulty`, `/gamerule`, F3+F4...).
-  Continuam liberados: `help, list, me, msg, tell, w, teammsg, tm, trigger`.
-- **Botões** correspondentes ficam cinza: criação do mundo, Abrir para LAN e Opções do mundo.
-- Conquistas (advancements) continuam funcionando.
+O modo de jogo fica em Sobrevivência, inclusive para convidados via LAN, e a dificuldade fica na que você
+escolheu. Comandos como `/gamemode`, `/difficulty` e `/gamerule` são recusados. Os botões correspondentes
+ficam cinza na criação do mundo, em Abrir para LAN e em Opções do mundo.
+
+Continuam funcionando: `help, list, me, msg, tell, w, teammsg, tm, trigger`. As conquistas também.
 
 ## Versões suportadas
 | Minecraft | Java | Arquivo |
@@ -35,13 +33,15 @@ dificuldade e comandos ficam bloqueados para sempre.
 2. Baixe o [Fabric API](https://modrinth.com/mod/fabric-api) da mesma versão.
 3. Baixe o `.jar` da sua versão em [Releases](../../releases).
 4. Coloque os dois na pasta `mods`.
-5. Criar Novo Mundo → aba **Jogo** → **Trava Sobrevivência** → Criar.
+5. Em Criar Novo Mundo, na aba **Jogo**, escolha a dificuldade, ligue **Trava Sobrevivência** e crie o mundo.
 
 ## Limites
-- A trava existe só em mundos **criados** com a chavinha ligada.
-- Ela é o arquivo `blocked_survival.lock` na pasta do mundo. Apagar o arquivo à mão, ou abrir o
-  mundo sem o mod, remove a trava. Nenhum mod consegue impedir isso.
-- Em servidor multiplayer, instale o mod também no servidor.
+- A chave só aparece na criação de mundos novos.
+- A trava é o arquivo `blocked_survival.lock` na pasta do mundo. Apagar o arquivo, ou abrir o mundo sem
+  o mod, remove a trava.
+- Blocos de comando e o console do servidor não são bloqueados.
+- Servidor dedicado não tem a chave: copie para ele um mundo criado com a trava. Os jogadores também
+  precisam do mod.
 
 ## Desenvolvimento
 ```bash
@@ -51,6 +51,7 @@ dificuldade e comandos ficam bloqueados para sempre.
 Compile com JDK 25. O código comum fica em `src/`; o que muda entre versões fica em `compat/`,
 e cada `versions/<versão>.properties` escolhe os módulos.
 
+- [Documento do projeto](docs/PROJETO.md)
 - [Changelog](CHANGELOG.md)
 - [Como publicar no Modrinth e CurseForge](docs/publicacao/PUBLICAR.md)
 

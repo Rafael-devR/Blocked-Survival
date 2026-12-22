@@ -29,7 +29,7 @@ jobs:
         run: |
           version="$(grep '^version=' gradle.properties | cut -d= -f2)"
           mkdir out
-          find build -name 'blocked-survival-*.jar' ! -name '*-sources.jar' -exec cp {} out/ \;
+          find build -name 'blocked-survival-*.jar' ! -name '*-sources.jar' ! -name '*-dev.jar' -exec cp {} out/ \;
           awk -v v="## $version" '$0==v{p=1;next} /^## /{p=0} p' CHANGELOG.md > notes.md
           gh release create "v$version" out/*.jar --target "$GITHUB_SHA" \
             --title "Blocked Survival $version" --notes-file notes.md

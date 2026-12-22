@@ -1,6 +1,7 @@
 # Como publicar no Modrinth e no CurseForge
 
-Antes de começar, baixe os arquivos `.jar` na página de Releases do repositório.
+Antes de começar, crie a release (só uma vez): no GitHub, aba **Actions** → **Release** → **Run workflow**.
+Depois baixe os arquivos `.jar` na página de **Releases** do repositório.
 Cada `.jar` serve para **uma** versão do Minecraft (ela está no nome: `+mc1.21.1`, etc.).
 
 | Item | Valor |
